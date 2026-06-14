@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Published to the internal Azure DevOps Artifacts feed and consumed by
+         catalog-service, orders-service and api-gateway as a NuGet package. -->
+    <PackageId>ShopFlow.Contracts</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>ShopFlow Platform Team</Authors>
+    <Description>Shared DTOs, enums and API route constants for the ShopFlow platform.</Description>
+  </PropertyGroup>
+
+</Project>
