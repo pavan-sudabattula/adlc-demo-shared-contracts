@@ -1,18 +1,32 @@
-namespace ShopFlow.Contracts;
+using System;
+using System.Collections.Generic;
 
-/// <summary>
-/// An order as exchanged across the platform. Created and mutated by
-/// orders-service, forwarded by api-gateway, displayed by web-frontend.
-///
-/// NOTE: This is the central cross-repo contract. Adding a field here is
-/// the canonical "ripples through multiple repos" change for the demo.
-/// </summary>
-public record OrderDto
+namespace ShopFlow.Contracts
 {
-    public Guid Id { get; init; }
-    public string CustomerEmail { get; init; } = string.Empty;
-    public IReadOnlyList<OrderLine> Lines { get; init; } = Array.Empty<OrderLine>();
-    public Money Total { get; init; } = Money.Zero();
-    public OrderStatus Status { get; init; } = OrderStatus.Pending;
-    public DateTime CreatedAt { get; init; }
+    public class OrderDto
+    {
+        public Guid Id { get; private set; }
+        public string CustomerEmail { get; private set; }
+        public IReadOnlyList<OrderLine> Lines => _lines.AsReadOnly();
+        public OrderStatus Status { get; set; }
+
+        private readonly List<OrderLine> _lines;
+
+        public OrderDto(Guid id, string customerEmail, IReadOnlyList<OrderLine> lines)
+        {
+            Id = id;
+            CustomerEmail = customerEmail ?? throw new ArgumentNullException(nameof(customerEmail));
+            _lines = new List<OrderLine>(lines ?? throw new ArgumentNullException(nameof(lines)));
+            Status = OrderStatus.Pending;  // Default status
+        }
+    }
+
+    public enum OrderStatus
+    {
+        Pending,
+        Confirmed,
+        Shipped,
+        Delivered,
+        Cancelled
+    }
 }

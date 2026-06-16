@@ -1,15 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <!-- Published to the internal Azure DevOps Artifacts feed and consumed by
-         catalog-service, orders-service and api-gateway as a NuGet package. -->
-    <PackageId>ShopFlow.Contracts</PackageId>
-    <Version>1.0.0</Version>
-    <Authors>ShopFlow Platform Team</Authors>
-    <Description>Shared DTOs, enums and API route constants for the ShopFlow platform.</Description>
   </PropertyGroup>
+
+  <!--
+    This is a pure contracts library: DTOs, enums and route constants only.
+    It must have no package dependencies so consumers don't inherit unrelated
+    transitive references.
+  -->
 
 </Project>

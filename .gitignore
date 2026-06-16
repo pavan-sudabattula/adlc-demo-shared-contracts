@@ -1,0 +1,16 @@
+## .NET build output
+bin/
+obj/
+
+## Locally produced NuGet packages
+nupkgs/
+
+## TypeScript build output
+dist/
+*.tsbuildinfo
+
+## Node
+node_modules/
+
+## Stray root lockfile (there is no root package.json)
+/package-lock.json

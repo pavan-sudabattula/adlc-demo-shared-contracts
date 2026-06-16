@@ -1,15 +1,20 @@
-namespace ShopFlow.Contracts;
+using System;
 
-/// <summary>
-/// A single line on an order: a product, a quantity and the price captured
-/// at the time the order was placed.
-/// </summary>
-public record OrderLine
+namespace ShopFlow.Contracts
 {
-    public Guid ProductId { get; init; }
-    public string ProductName { get; init; } = string.Empty;
-    public int Quantity { get; init; }
-    public Money UnitPrice { get; init; } = Money.Zero();
+    public class OrderLine
+    {
+        public Guid ProductId { get; private set; }
+        public string Name { get; private set; }
+        public decimal Price { get; private set; }
+        public int Quantity { get; private set; }
 
-    public Money LineTotal => UnitPrice.Multiply(Quantity);
+        public OrderLine(Guid productId, string name, decimal price, int quantity)
+        {
+            ProductId = productId;
+            Name = name ?? throw new ArgumentNullException(nameof(name));
+            Price = price < 0 ? throw new ArgumentOutOfRangeException(nameof(price)) : price;
+            Quantity = quantity > 0 ? quantity : throw new ArgumentOutOfRangeException(nameof(quantity));
+        }
+    }
 }

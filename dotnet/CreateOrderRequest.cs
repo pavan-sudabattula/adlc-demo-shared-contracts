@@ -1,17 +1,21 @@
-namespace ShopFlow.Contracts;
+using System;
+using System.Collections.Generic;
 
-/// <summary>
-/// Payload web-frontend posts (via api-gateway) to orders-service to place
-/// a new order.
-/// </summary>
-public record CreateOrderRequest
+namespace ShopFlow.Contracts
 {
-    public string CustomerEmail { get; init; } = string.Empty;
-    public IReadOnlyList<OrderItemRequest> Items { get; init; } = Array.Empty<OrderItemRequest>();
-}
+    public class CreateOrderRequest
+    {
+        public string CustomerEmail { get; set; }
+        public List<OrderItemRequest> Items { get; set; }
 
-public record OrderItemRequest
-{
-    public Guid ProductId { get; init; }
-    public int Quantity { get; init; }
+        // Other properties, constructors, methods...
+    }
+
+    public class OrderItemRequest
+    {
+        public Guid ProductId { get; set; }
+        public int Quantity { get; set; }
+
+        // Other properties, constructors, methods...
+    }
 }

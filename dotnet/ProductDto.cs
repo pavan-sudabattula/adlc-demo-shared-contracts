@@ -1,15 +1,14 @@
-namespace ShopFlow.Contracts;
+using System;
 
-/// <summary>
-/// A purchasable product. Owned by catalog-service; referenced by
-/// orders-service when building order lines.
-/// </summary>
-public record ProductDto
+namespace ShopFlow.Contracts
 {
-    public Guid Id { get; init; }
-    public string Sku { get; init; } = string.Empty;
-    public string Name { get; init; } = string.Empty;
-    public string Description { get; init; } = string.Empty;
-    public Money Price { get; init; } = Money.Zero();
-    public int StockQuantity { get; init; }
+    public class ProductDto
+    {
+        public Guid Id { get; set; }
+        public string Sku { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public Money Price { get; set; }
+        public int StockQuantity { get; set; }
+    }
 }
